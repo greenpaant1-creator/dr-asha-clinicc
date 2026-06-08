@@ -1,0 +1,130 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400..800;1,400..800&family=JetBrains+Mono:wght@300;400;500&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --color-brand-cream: #FDF7FA;
+  --color-brand-glow-pink: #FFF1F5;
+  --color-brand-accent: #EC4899;
+  --color-brand-accent-hover: #F472B6;
+  --color-brand-accent-light: #F9A8D4;
+  --color-brand-violet: #8B5CF6;
+  --color-brand-purple: #A855F7;
+  --font-serif: "Playfair Display", "Georgia", "Times New Roman", serif;
+  --font-sans: "Inter", "system-ui", "-apple-system", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+}
+
+/* Custom Premium Utilities and Effects */
+@layer utilities {
+  .glass-premium {
+    background: rgba(255, 255, 255, 0.45);
+    backdrop-filter: blur(16px) saturate(120%);
+    -webkit-backdrop-filter: blur(16px) saturate(120%);
+    border: 1px solid rgba(255, 255, 255, 0.3);
+    box-shadow: 0 10px 40px -10px rgba(236, 72, 153, 0.05),
+                0 1px 1px 0 rgba(255, 255, 255, 0.5) inset;
+  }
+  
+  .glass-dark {
+    background: rgba(20, 10, 18, 0.7);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+  }
+
+  .glow-blob-pink {
+    filter: blur(80px);
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.22) 0%, rgba(236, 72, 153, 0.05) 50%, rgba(255,255,255,0) 100%);
+  }
+  
+  .glow-blob-violet {
+    filter: blur(90px);
+    background: radial-gradient(circle, rgba(168, 85, 247, 0.18) 0%, rgba(139, 92, 246, 0.03) 60%, rgba(255,255,255,0) 100%);
+  }
+
+  .text-glow {
+    text-shadow: 0 0 40px rgba(236, 72, 153, 0.25);
+  }
+
+  .font-luxury-serif {
+    font-family: var(--font-serif);
+    word-spacing: 0.02em;
+    letter-spacing: -0.015em;
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background-color: #FDF7FA;
+  color: #1F161A;
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+/* Custom ambient cursor effects and particle tracking */
+.cursor-ambient-ring {
+  pointer-events: none;
+  mix-blend-mode: difference;
+  transition: width 0.2s ease, height 0.2s ease, background-color 0.2s ease;
+}
+
+/* Luxury Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FDF7FA;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #F472B6;
+  border-radius: 99px;
+  border: 2px solid #FDF7FA;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #EC4899;
+}
+
+/* Beautiful custom floating animations */
+@keyframes floatDynamic {
+  0% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(1.5deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+}
+
+.animate-float-luxury {
+  animation: floatDynamic 8s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: floatDynamic 14s ease-in-out infinite;
+}
+
+/* Cinematic text shine */
+.text-luxury-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, #1F161A 20%, #EC4899 65%, #8B5CF6 100%);
+}
+
+.text-gold-gradient {
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  background-image: linear-gradient(135deg, #D4AF37 0%, #F3E5AB 50%, #AA7C11 100%);
+}
